@@ -14,7 +14,8 @@ layout: default
 
   <h1 class="page-title">{{ page.title }}</h1>
 
-  {% assign cat_products = site.products | where: "category", page.category_name %}
+  {% assign target_cat = page.category_slug | default: page.category_name %}
+  {% assign cat_products = site.products | where: "category", target_cat %}
 
   {% if cat_products.size > 0 %}
   <div class="products-grid">

@@ -12,6 +12,8 @@ module Jekyll
       self.data["layout"] = "category"
       self.data["title"] = category_name
       self.data["category_name"] = category_name
+      self.data["category_slug"] = slug
+      self.data["description"] = "مشاهده و خرید محصولات دسته‌بندی #{category_name} در #{site.config['title']}"
       self.data["permalink"] = "/categories/#{slug}/"
 
       self.content = ""

@@ -1,13 +1,14 @@
 title: "فروشگاه شیردال"
 description: "خرید آنلاین محصولات با کیفیت"
 url: "https://shirdalmarket.ir"
-baseurl: "/"
+baseurl: ""
 lang: "fa"
 direction: "rtl"
+logo: "/assets/img/logo.png"
 
 author:
   name: "شیردال"
-  email: "info@shirdalmarket.com"
+  email: "info@shirdalmarket.ir"
 
 plugins:
   - jekyll-seo-tag
@@ -55,6 +56,7 @@ exclude:
   - purgecss.js
   - "*.config.js"
   - "package*.json"
+  - "*  xml"
 
 twitter:
   username: shirdalmarket
