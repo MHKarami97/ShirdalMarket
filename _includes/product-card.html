@@ -4,7 +4,7 @@
 
 {% assign product = include.product %}
 
-<article class="product-card" itemscope itemtype="https://schema.org/Product">
+<article class="product-card">
   <a href="{{ product.url | relative_url }}" class="product-card__link">
     <div class="product-card__media">
       {% if product.old_price %}
@@ -21,16 +21,15 @@
         loading="lazy"
         width="400"
         height="400"
-        itemprop="image"
       >
     </div>
 
     <div class="product-card__body">
       {% if product.brand %}
-      <p class="product-card__brand" itemprop="brand">{{ product.brand }}</p>
+      <p class="product-card__brand">{{ product.brand }}</p>
       {% endif %}
 
-      <h3 class="product-card__title" itemprop="name">{{ product.title }}</h3>
+      <h3 class="product-card__title">{{ product.title }}</h3>
 
       {% if product.short_description %}
       <p class="product-card__desc">
@@ -40,21 +39,18 @@
 
       <div class="product-card__footer">
         <div class="product-card__prices">
-          <span class="price-current" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-            <meta itemprop="priceCurrency" content="IRR">
-            <span itemprop="price" content="{{ product.price }}">{{ product.price }} تومان</span>
-          </span>
+          <span class="price-current">{{ product.price }} تومان</span>
           {% if product.old_price %}
           <span class="price-old">{{ product.old_price }} تومان</span>
           {% endif %}
         </div>
 
         {% if product.availability == 'in_stock' %}
-        <span class="badge-in-stock" itemprop="availability" content="https://schema.org/InStock">موجود</span>
+        <span class="badge-in-stock">موجود</span>
         {% elsif product.availability == 'out_of_stock' %}
-        <span class="badge-out-of-stock" itemprop="availability" content="https://schema.org/OutOfStock">ناموجود</span>
+        <span class="badge-out-of-stock">ناموجود</span>
         {% elsif product.availability == 'preorder' %}
-        <span class="badge-preorder" itemprop="availability" content="https://schema.org/PreOrder">پیش‌فروش</span>
+        <span class="badge-preorder">پیش‌فروش</span>
         {% endif %}
       </div>
     </div>
